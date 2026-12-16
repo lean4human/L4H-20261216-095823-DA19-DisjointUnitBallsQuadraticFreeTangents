@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-095823-DA19-DisjointUnitBallsQuadraticFreeTangents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d1c6bc99b4ae9c0a058330f1849d02b6077347bd1c85985d472ce273856b4782",
+      "source": {
+        "revision": "40bb425c74219fe5708a8bf808b493e9c4933d9b",
+        "path": "README.md",
+        "sha256": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2",
+        "authors": [
+          "Joseph O’Rourke"
+        ],
+        "locator": "Problem 61, Partial and Related Results, disjoint quadratic lower bound",
+        "prior_credit": "Joseph O’Rourke wrote this TOPP entry. The TOPP entry states a disjoint variant in parentheses without a detailed construction. This is the claim to verify under the same general position hypotheses."
+      },
+      "reading": {
+        "en": {
+          "statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ pairwise disjoint closed unit balls in general position with at least $bn^2$ free tangents.",
+          "title": "Quadratically many free tangents to disjoint unit balls",
+          "value": "Does the stated quadratic construction bound persist when even boundary contact between balls is excluded?"
+        },
+        "zh": {
+          "statement": "存在常数 $b>0$，使每个充分大的 $n$ 都有一组处于一般位置的 $n$ 个两两不交的闭单位球，至少有 $bn^2$ 条自由公切线。",
+          "title": "互不相交的单位球可有平方量级的自由公切线",
+          "value": "球与球连边界接触也不允许时，原文写出的二次下界是否仍然成立？"
+        }
+      }
+    }
+  }
 }
