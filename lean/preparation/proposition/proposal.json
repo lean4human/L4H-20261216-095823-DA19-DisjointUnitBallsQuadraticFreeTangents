@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\Omega(n^2)",
+      "id": "growth",
+      "lean_fragment": "b * (n : ℝ)^2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "disjoint balls",
+      "id": "apart",
+      "lean_fragment": "Pairwise (fun i j => Disjoint (ball61 (c i)) (ball61 (c j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be achieved",
+      "id": "exists",
+      "lean_fragment": "∃ c : Fin n → Point61",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-40bb425c74219fe5708a8bf808b493e9c4933d9b",
+  "reading": {
+    "en": {
+      "contribution": "Does the stated quadratic construction bound persist when even boundary contact between balls is excluded?",
+      "credit": "Joseph O’Rourke wrote this TOPP entry. The TOPP entry states a disjoint variant in parentheses without a detailed construction. This is the claim to verify under the same general position hypotheses.",
+      "motivation": "Pairwise disjointness concerns the closed balls. A construction with overlapping pairs cannot by itself prove this variant.",
+      "statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ pairwise disjoint closed unit balls in general position with at least $bn^2$ free tangents.",
+      "title": "Quadratically many free tangents to disjoint unit balls"
+    },
+    "zh": {
+      "contribution": "球与球连边界接触也不允许时，原文写出的二次下界是否仍然成立？",
+      "credit": "该条目由 Joseph O’Rourke 撰写。TOPP 在括号内提出互不相交的版本，没有展开构造。这里在相同的一般位置假设下核验该断言。",
+      "motivation": "球互不相交时，题库示意中的相交球对不能直接使用。",
+      "statement": "存在常数 $b>0$，使每个充分大的 $n$ 都有一组处于一般位置的 $n$ 个两两不交的闭单位球，至少有 $bn^2$ 条自由公切线。",
+      "title": "互不相交的单位球可有平方量级的自由公切线"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-095823-DA19-DisjointUnitBallsQuadraticFreeTangents",
+  "review_scope": {
+    "boundary_cases": "Tangency requires a singleton intersection with a closed ball. A secant has more than one point. Each of the remaining closed balls must be entirely missed.",
+    "correspondence": {
+      "conclusion": "Does the stated quadratic construction bound persist when even boundary contact between balls is excluded?",
+      "correspondence": "Pairwise disjointness concerns the closed balls. A construction with overlapping pairs cannot by itself prove this variant.",
+      "definitions": "The range of an affine parametrization with a nonzero direction is a line. Set equality identifies different origins and both directions. Squared Euclidean distance defines the closed unit ball.",
+      "hypotheses": "A free tangent is an unoriented affine line in real three-space meeting four distinct closed unit balls in one point each and missing all remaining balls. General position means only finitely many common tangent lines for each four balls and no common tangent for any five.",
+      "reviewer": "site-review-HmSDKCiP1a0kEDx6x1qLWxd4fPRSwShS5g9zB7exHQE",
+      "scope": "Use the two hypotheses on page 234 of the source cited by TOPP. The counted set is a subset of the finite union of the common tangent sets indexed by all four-element subsets. Its natural cardinality is therefore valid.",
+      "source_statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ pairwise disjoint closed unit balls in general position with at least $bn^2$ free tangents."
+    },
+    "dependencies": "Finite subsets of indices, affine parametrization, finite set cardinality and real arithmetic.",
+    "domains": "Distinct centers indexed by a finite type, triples of real coordinates, and lines as sets of points.",
+    "nonvacuity": "Any finite number of centers can be placed on a sufficiently dilated finite subarc of a parabola so that no line meets three balls. Each triple has positive minimum strip width in its plane, and there are only finitely many triples.",
+    "preparer": "site-publication-40bb425c74219fe5708a8bf808b493e9c4933d9b",
+    "reviewer": "site-review-HmSDKCiP1a0kEDx6x1qLWxd4fPRSwShS5g9zB7exHQE",
+    "source_sha256": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2",
+    "target_digest": "d1c6bc99b4ae9c0a058330f1849d02b6077347bd1c85985d472ce273856b4782"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph O’Rourke"
+    ],
+    "locator": "Problem 61, Partial and Related Results, disjoint quadratic lower bound",
+    "path": "README.md",
+    "prior_credit": "Joseph O’Rourke wrote this TOPP entry. The TOPP entry states a disjoint variant in parentheses without a detailed construction. This is the claim to verify under the same general position hypotheses.",
+    "revision": "40bb425c74219fe5708a8bf808b493e9c4933d9b",
+    "sha256": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2"
+  },
+  "source_digest": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2",
+  "sources": {
+    "README.md": {
+      "sha256": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Set.Card\n\nabbrev Point61 := ℝ × ℝ × ℝ\n\ndef ball61 (c : Point61) : Set Point61 :=\n  {p | (p.1-c.1)^2 + (p.2.1-c.2.1)^2 + (p.2.2-c.2.2)^2 ≤ 1}\n\ndef line61 (L : Set Point61) : Prop :=\n  ∃ p v : Point61, v ≠ 0 ∧ L = Set.range (fun t : ℝ => p + t • v)\n\ndef tangent61 (c : Point61) (L : Set Point61) : Prop :=\n  ∃! p, p ∈ L ∧ p ∈ ball61 c\n\ndef general61 {n : ℕ} (c : Fin n → Point61) : Prop :=\n  Function.Injective c ∧\n  (∀ I : Finset (Fin n), I.card = 4 →\n    {L | line61 L ∧ ∀ i ∈ I, tangent61 (c i) L}.Finite) ∧\n  ∀ L, line61 L → ∀ I : Finset (Fin n), I.card = 5 →\n    ¬ ∀ i ∈ I, tangent61 (c i) L\n\ndef free61 {n : ℕ} (c : Fin n → Point61) : Set (Set Point61) :=\n  {L | line61 L ∧ ∃ I : Finset (Fin n), I.card = 4 ∧\n    (∀ i ∈ I, tangent61 (c i) L) ∧\n    ∀ i, i ∉ I → Disjoint L (ball61 (c i))}\n\ndef wishpool_target_prop : Prop :=\n  ∃ b : ℝ, 0 < b ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ c : Fin n → Point61, general61 c ∧\n      Pairwise (fun i j => Disjoint (ball61 (c i)) (ball61 (c j))) ∧\n      b * (n : ℝ)^2 ≤ ((free61 c).ncard : ℝ)",
+    "state": "preparing",
+    "target_digest": "d1c6bc99b4ae9c0a058330f1849d02b6077347bd1c85985d472ce273856b4782"
+  },
+  "target_id": "proposition"
+}

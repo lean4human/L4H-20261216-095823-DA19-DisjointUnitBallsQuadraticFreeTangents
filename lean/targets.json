@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d1c6bc99b4ae9c0a058330f1849d02b6077347bd1c85985d472ce273856b4782",
-      "source": {
-        "revision": "40bb425c74219fe5708a8bf808b493e9c4933d9b",
-        "path": "README.md",
-        "sha256": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2",
-        "authors": [
-          "Joseph O’Rourke"
-        ],
-        "locator": "Problem 61, Partial and Related Results, disjoint quadratic lower bound",
-        "prior_credit": "Joseph O’Rourke wrote this TOPP entry. The TOPP entry states a disjoint variant in parentheses without a detailed construction. This is the claim to verify under the same general position hypotheses."
-      },
       "reading": {
         "en": {
           "statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ pairwise disjoint closed unit balls in general position with at least $bn^2$ free tangents.",
@@ -35,7 +23,43 @@
           "title": "互不相交的单位球可有平方量级的自由公切线",
           "value": "球与球连边界接触也不允许时，原文写出的二次下界是否仍然成立？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Tangency requires a singleton intersection with a closed ball. A secant has more than one point. Each of the remaining closed balls must be entirely missed.",
+        "correspondence": {
+          "conclusion": "Does the stated quadratic construction bound persist when even boundary contact between balls is excluded?",
+          "correspondence": "Pairwise disjointness concerns the closed balls. A construction with overlapping pairs cannot by itself prove this variant.",
+          "definitions": "The range of an affine parametrization with a nonzero direction is a line. Set equality identifies different origins and both directions. Squared Euclidean distance defines the closed unit ball.",
+          "hypotheses": "A free tangent is an unoriented affine line in real three-space meeting four distinct closed unit balls in one point each and missing all remaining balls. General position means only finitely many common tangent lines for each four balls and no common tangent for any five.",
+          "reviewer": "site-review-HmSDKCiP1a0kEDx6x1qLWxd4fPRSwShS5g9zB7exHQE",
+          "scope": "Use the two hypotheses on page 234 of the source cited by TOPP. The counted set is a subset of the finite union of the common tangent sets indexed by all four-element subsets. Its natural cardinality is therefore valid.",
+          "source_statement": "For some $b>0$ and all sufficiently large $n$, there are $n$ pairwise disjoint closed unit balls in general position with at least $bn^2$ free tangents."
+        },
+        "dependencies": "Finite subsets of indices, affine parametrization, finite set cardinality and real arithmetic.",
+        "domains": "Distinct centers indexed by a finite type, triples of real coordinates, and lines as sets of points.",
+        "evidence": {
+          "audit_sha256": "5145bfa169d18ba4f32616659d9e603ae0e44a4274de1642f715a378b31e92fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b172690bf341f0da202fce55989b3e6dbb284044c2169349986065351d3ea5f"
+        },
+        "nonvacuity": "Any finite number of centers can be placed on a sufficiently dilated finite subarc of a parabola so that no line meets three balls. Each triple has positive minimum strip width in its plane, and there are only finitely many triples.",
+        "preparer": "site-publication-40bb425c74219fe5708a8bf808b493e9c4933d9b",
+        "reviewer": "site-review-HmSDKCiP1a0kEDx6x1qLWxd4fPRSwShS5g9zB7exHQE",
+        "source_sha256": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2",
+        "target_digest": "d1c6bc99b4ae9c0a058330f1849d02b6077347bd1c85985d472ce273856b4782"
+      },
+      "source": {
+        "authors": [
+          "Joseph O’Rourke"
+        ],
+        "locator": "Problem 61, Partial and Related Results, disjoint quadratic lower bound",
+        "path": "README.md",
+        "prior_credit": "Joseph O’Rourke wrote this TOPP entry. The TOPP entry states a disjoint variant in parentheses without a detailed construction. This is the claim to verify under the same general position hypotheses.",
+        "revision": "40bb425c74219fe5708a8bf808b493e9c4933d9b",
+        "sha256": "0ce32fe2f3bbc6b0b42a94ba2648744a7e05b83e925d4866d4cf0bef1de18fb2"
+      },
+      "state": "ready",
+      "target_digest": "d1c6bc99b4ae9c0a058330f1849d02b6077347bd1c85985d472ce273856b4782"
     }
   }
 }
